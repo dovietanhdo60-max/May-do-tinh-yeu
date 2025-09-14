@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Máy Đo Tình Yêu ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: pink;
+      margin-top: 50px;
+    }
+    input {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: red;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #result {
+      font-size: 28px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Máy Đo Tình Yêu 💖</h1>
+  <input type="text" id="name1" placeholder="Tên bạn">
+  <input type="text" id="name2" placeholder="Tên người ấy">
+  <br>
+  <button onclick="calculateLove()">Đo ngay</button>
+  <div id="result"></div>
+
+  <script>
+    function calculateLove() {
+      let name1 = document.getElementById("name1").value.trim();
+      let name2 = document.getElementById("name2").value.trim();
+
+      if (name1 === "" || name2 === "") {
+        document.getElementById("result").innerHTML = "⚠️ Vui lòng nhập đủ 2 tên!";
+        return;
+      }
+
+      // Random % tình yêu
+      let percent = Math.floor(Math.random() * 101);
+
+      // Điều kiện trái tim
+      let heart = percent >= 50 ? "❤️" : "💔";
+
+      document.getElementById("result").innerHTML =
+        `${name1} 💕 ${name2} = ${percent}% ${heart}`;
+    }
+  </script>
+</body>
+</html>
